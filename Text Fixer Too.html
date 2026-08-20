@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Text Fixer Tool</title>
+
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+  <style>
+
+    body {
+      background: linear-gradient(135deg, #fff3e0, #fce4ec, #e3f2fd);
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #8e24aa;
+      font-weight: bold;
+    }
+
+    h3 {
+      color: #1565c0;
+      font-weight: bold;
+    }
+
+    .card {
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+      margin-bottom: 25px;
+    }
+
+    .card-body {
+      padding: 25px;
+    }
+
+    .type-card {
+      border-left: 8px solid #9c27b0;
+    }
+
+    .convert-card {
+      border-left: 8px solid #2196f3;
+    }
+
+    .replace-card {
+      border-left: 8px solid #ff9800;
+    }
+
+    .error-card {
+      border-left: 8px solid #e91e63;
+    }
+
+    .box {
+      background: #f8f9fa;
+      color: #333;
+      border-radius: 12px;
+      min-height: 55px;
+      font-size: 16px;
+    }
+
+    .btn {
+      border-radius: 20px;
+      font-weight: bold;
+      color: white;
+      border: none;
+    }
+
+    .btn-purple {
+      background-color: #9c27b0;
+    }
+
+    .btn-blue {
+      background-color: #2196f3;
+    }
+
+    .btn-orange {
+      background-color: #ff9800;
+    }
+
+    .btn-pink {
+      background-color: #e91e63;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+      color: white;
+    }
+
+    .icon {
+      font-size: 35px;
+    }
+
+    .hero-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #8e24aa;
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+<div class="container py-5">
+
+  <!-- PAGE TITLE -->
+
+  <div class="hero-title">
+
+    <div class="icon">🛠️📝✨</div>
+
+    <h1>My Text Fixer Tool</h1>
+
+    <p class="text-muted">
+      Check types, convert values, fix words, and catch JavaScript errors!
+    </p>
+
+  </div>
+
+
+  <!-- TOPIC 1: typeof -->
+
+  <div class="card type-card">
+
+    <div class="card-body">
+
+      <h3>🔎 What Type Is It?</h3>
+
+      <p>
+        Use <span class="highlight">typeof</span> to find out
+        what type of data a value contains.
+      </p>
+
+      <button class="btn btn-purple"
+              onclick="checkTypes()">
+
+        🔍 Check Data Types
+
+      </button>
+
+      <div id="typeResult"
+           class="box p-3 mt-3">
+
+        Click the button to check the types!
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- TOPIC 2: TYPE CONVERSION -->
+
+  <div class="card convert-card">
+
+    <div class="card-body">
+
+      <h3>🔄 Convert Data Types</h3>
+
+      <p>
+        Use <span class="highlight">Number()</span> and
+        <span class="highlight">String()</span> to convert values.
+      </p>
+
+      <button class="btn btn-blue"
+              onclick="convertTypes()">
+
+        🔄 Convert Values
+
+      </button>
+
+      <div id="convertResult"
+           class="box p-3 mt-3">
+
+        Click the button to convert values!
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- TOPIC 3: SEARCH AND REPLACE -->
+
+  <div class="card replace-card">
+
+    <div class="card-body">
+
+      <h3>✏️ Fix My Sentence</h3>
+
+      <p>
+        Sentence:
+        <strong>I like maths because maths is fun.</strong>
+      </p>
+
+      <p>
+        Use <span class="highlight">replace()</span>
+        to change a word.
+      </p>
+
+      <button class="btn btn-orange"
+              onclick="replaceText()">
+
+        ✏️ Replace Word
+
+      </button>
+
+      <div id="replaceResult"
+           class="box p-3 mt-3">
+
+        Click the button to replace a word!
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- TOPIC 4: TRY / CATCH -->
+
+  <div class="card error-card">
+
+    <div class="card-body">
+
+      <h3>🛡️ Error Catcher</h3>
+
+      <p>
+        Use <span class="highlight">try...catch</span>
+        to handle JavaScript errors safely.
+      </p>
+
+      <button class="btn btn-pink"
+              onclick="catchError()">
+
+        🛡️ Test Error Catcher
+
+      </button>
+
+      <div id="errorResult"
+           class="box p-3 mt-3">
+
+        Click the button to test the error catcher!
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+
+  // ==========================================
+  // TOPIC 1: typeof
+  // ==========================================
+
+  function checkTypes() {
+
+    var name = "Riya";
+    var score = 95;
+    var isReady = true;
+
+    document.getElementById("typeResult").innerHTML =
+
+      "👤 Name: " + name +
+      " → <b>" + typeof name + "</b><br>" +
+
+      "🏆 Score: " + score +
+      " → <b>" + typeof score + "</b><br>" +
+
+      "✅ Is Ready: " + isReady +
+      " → <b>" + typeof isReady + "</b>";
+
+  }
+
+
+  // ==========================================
+  // TOPIC 2: TYPE CONVERSION
+  // ==========================================
+
+  function convertTypes() {
+
+    var marksText = "88";
+
+    var marksNumber = Number(marksText);
+
+    var age = 12;
+
+    var ageText = String(age);
+
+
+    document.getElementById("convertResult").innerHTML =
+
+      "📌 \"88\" as a number: " +
+      "<b>" + marksNumber + "</b><br>" +
+
+      "🔢 Type: " +
+      "<b>" + typeof marksNumber + "</b><br><br>" +
+
+      "📌 12 as text: " +
+      "<b>" + ageText + "</b><br>" +
+
+      "🔤 Type: " +
+      "<b>" + typeof ageText + "</b>";
+
+  }
+
+
+  // ==========================================
+  // TOPIC 3: SEARCH AND REPLACE
+  // ==========================================
+
+  function replaceText() {
+
+    var sentence =
+      "I like maths because maths is fun.";
+
+    var newSentence =
+      sentence.replace("maths", "coding");
+
+
+    document.getElementById("replaceResult").innerHTML =
+
+      "📝 Original:<br>" +
+      "<b>" + sentence + "</b>" +
+
+      "<br><br>✨ Fixed:<br>" +
+
+      "<b>" + newSentence + "</b>";
+
+  }
+
+
+  // ==========================================
+  // TOPIC 4: TRY / CATCH
+  // ==========================================
+
+  function catchError() {
+
+    try {
+
+      // totalMarks has not been created.
+      // This will cause an error.
+
+      var result = totalMarks + 10;
+
+      document.getElementById("errorResult").innerHTML =
+        "Result: " + result;
+
+    }
+
+    catch(error) {
+
+      document.getElementById("errorResult").innerHTML =
+
+        "🚨 <b>Oops!</b> An error was caught!<br><br>" +
+
+        "Error message: " +
+        "<b>" + error.message + "</b>";
+
+    }
+
+  }
+
+
+</script>
+
+</body>
+</html>
